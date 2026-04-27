@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — ChatBot SaaS</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brand: #6366f1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+    }
+    .nav-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      height: 60px;
+    }
+    .logo { font-size: 1.15rem; font-weight: 700; color: var(--brand); text-decoration: none; }
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: var(--brand);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .updated { color: var(--muted); font-size: 0.875rem; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.15rem; font-weight: 700; margin: 2.25rem 0 0.75rem; }
+    p { margin-bottom: 1rem; color: #334155; }
+    ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.4rem; color: #334155; }
+    a { color: var(--brand); }
+    footer {
+      background: #1e293b;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.875rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="/">← ChatBot SaaS</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <span class="badge">Legal</span>
+    <h1>Política de Privacidad</h1>
+    <p class="updated">Última actualización: 27 de abril de 2025</p>
+
+    <p>Esta Política de Privacidad describe cómo <strong>ChatBot SaaS</strong> ("nosotros", "nuestro") recopila, usa y protege la información personal cuando utilizás nuestros servicios de chatbot para WhatsApp, Instagram y Facebook Messenger.</p>
+
+    <h2>1. Información que recopilamos</h2>
+    <p>Al interactuar con nuestros chatbots, podemos recopilar:</p>
+    <ul>
+      <li><strong>Datos de identidad:</strong> nombre proporcionado voluntariamente por el usuario durante la conversación.</li>
+      <li><strong>Datos de contacto:</strong> ID de usuario de la plataforma (Instagram, WhatsApp, Messenger), necesario para mantener la conversación.</li>
+      <li><strong>Datos de turnos:</strong> fecha, hora y servicio seleccionado al realizar una reserva.</li>
+      <li><strong>Mensajes de la conversación:</strong> contenido de los mensajes intercambiados con el bot para procesar las solicitudes.</li>
+    </ul>
+
+    <h2>2. Cómo usamos la información</h2>
+    <p>Utilizamos la información recopilada para:</p>
+    <ul>
+      <li>Gestionar reservas y turnos en nombre del negocio que contrata nuestros servicios.</li>
+      <li>Enviar recordatorios de turnos confirmados.</li>
+      <li>Responder preguntas frecuentes y consultas del usuario.</li>
+      <li>Notificar al negocio cuando un cliente solicita atención humana.</li>
+      <li>Mejorar el funcionamiento del sistema de chatbot.</li>
+    </ul>
+
+    <h2>3. Compartir información con terceros</h2>
+    <p>No vendemos ni alquilamos información personal a terceros. Compartimos datos únicamente con:</p>
+    <ul>
+      <li><strong>El negocio que contrata nuestros servicios:</strong> recibe los datos del turno reservado (nombre, fecha, hora, servicio) para gestionar su agenda.</li>
+      <li><strong>Meta Platforms (Facebook/Instagram/WhatsApp):</strong> los mensajes se transmiten a través de sus APIs bajo sus propias políticas de privacidad.</li>
+      <li><strong>Google Calendar:</strong> cuando el negocio tiene integración activa, se crean eventos en su calendario personal de Google.</li>
+      <li><strong>Supabase / servicios de infraestructura:</strong> usados para almacenamiento seguro de datos con cifrado en reposo.</li>
+    </ul>
+
+    <h2>4. Retención de datos</h2>
+    <p>Los datos de conversación y turnos se conservan mientras el negocio mantenga una cuenta activa en nuestra plataforma. Al solicitar la baja, los datos son eliminados dentro de los 30 días posteriores.</p>
+
+    <h2>5. Seguridad</h2>
+    <p>Implementamos medidas técnicas para proteger la información:</p>
+    <ul>
+      <li>Cifrado AES-256-GCM para credenciales y tokens almacenados.</li>
+      <li>Comunicaciones cifradas mediante HTTPS/TLS.</li>
+      <li>Acceso restringido a la base de datos mediante Row Level Security (RLS).</li>
+    </ul>
+
+    <h2>6. Derechos del usuario</h2>
+    <p>Tenés derecho a:</p>
+    <ul>
+      <li>Solicitar acceso a los datos personales que tenemos sobre vos.</li>
+      <li>Solicitar la corrección de datos incorrectos.</li>
+      <li>Solicitar la eliminación de tus datos personales.</li>
+      <li>Retirar el consentimiento para el procesamiento de tus datos.</li>
+    </ul>
+    <p>Para ejercer estos derechos, escribinos a <a href="mailto:rafaviau@gmail.com">rafaviau@gmail.com</a>.</p>
+
+    <h2>7. Plataformas de terceros</h2>
+    <p>Nuestros chatbots operan sobre las plataformas de Meta (WhatsApp Business API, Instagram Messenger API, Facebook Messenger). Al interactuar con el bot, también estás sujeto a las políticas de privacidad de Meta:</p>
+    <ul>
+      <li><a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Política de privacidad de Meta</a></li>
+      <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">Política de privacidad de WhatsApp</a></li>
+    </ul>
+
+    <h2>8. Uso de datos de la plataforma de Meta</h2>
+    <p>Los datos obtenidos a través de las APIs de Meta (nombres, IDs de usuarios, mensajes) se utilizan exclusivamente para brindar el servicio de atención automatizada solicitado. No se utilizan para publicidad, segmentación de audiencias ni se comparten con terceros fuera del alcance descrito en esta política.</p>
+
+    <h2>9. Cambios en esta política</h2>
+    <p>Podemos actualizar esta Política de Privacidad periódicamente. Notificaremos cambios significativos publicando la nueva versión en esta página con la fecha de actualización correspondiente.</p>
+
+    <h2>10. Contacto</h2>
+    <p>Para consultas sobre esta política o el tratamiento de tus datos personales, contactanos en:</p>
+    <ul>
+      <li>Email: <a href="mailto:rafaviau@gmail.com">rafaviau@gmail.com</a></li>
+      <li>Sitio web: <a href="https://rafaviau.github.io">rafaviau.github.io</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>© 2025 ChatBot SaaS · <a href="/">Inicio</a> · <a href="mailto:rafaviau@gmail.com">Contacto</a></p>
+  </footer>
+
+</body>
+</html>

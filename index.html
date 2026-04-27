@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBot SaaS — Automatizá la atención de tu negocio</title>
+  <meta name="description" content="Chatbots para WhatsApp, Instagram y Messenger. Gestioná turnos, respondé consultas y atendé clientes las 24hs de forma automática." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #6366f1;
+      --brand-dark: #4f46e5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 1.5rem;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-cta {
+      background: var(--brand);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--brand-dark) !important; color: var(--white) !important; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: var(--white);
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.15;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.9;
+    }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .btn-white { background: var(--white); color: var(--brand); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6); }
+
+    /* PLATFORMS */
+    .platforms {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .platform-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .platform-pill .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .dot-wa { background: #25d366; }
+    .dot-ig { background: #e1306c; }
+    .dot-fb { background: #1877f2; }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: var(--brand);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+
+    /* USE CASES */
+    .cases-bg { background: var(--bg); }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+    .case-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    .case-card .emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+    .case-card h4 { font-size: 0.95rem; font-weight: 600; }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+    .step { display: flex; flex-direction: column; gap: 0.75rem; }
+    .step-num {
+      width: 40px; height: 40px;
+      background: var(--brand);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; }
+    .step p { font-size: 0.9rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-bg { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: var(--white); }
+    .contact-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 600px;
+    }
+    .contact-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+    .contact-card p { opacity: 0.9; margin-bottom: 1.5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-row {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+    .contact-row a { color: var(--white); text-decoration: underline; opacity: 0.9; }
+
+    /* FOOTER */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.875rem;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: underline; margin: 0 0.5rem; }
+    footer a:hover { color: var(--white); }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="/">ChatBot SaaS</a>
+      <ul class="nav-links">
+        <li><a href="#funciones">Funciones</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="nav-cta" href="#contacto">Empezar gratis</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">⚡ WhatsApp · Instagram · Messenger</div>
+    <h1>Atendé clientes las 24hs con un chatbot inteligente</h1>
+    <p>Automatizá turnos, respondé preguntas frecuentes y gestioná tu agenda sin esfuerzo. Para negocios de servicios en Argentina.</p>
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#contacto">Quiero mi chatbot</a>
+      <a class="btn btn-outline" href="#como-funciona">Ver cómo funciona</a>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <div class="platforms">
+    <div class="platform-pill"><span class="dot dot-wa"></span> WhatsApp Business</div>
+    <div class="platform-pill"><span class="dot dot-ig"></span> Instagram DMs</div>
+    <div class="platform-pill"><span class="dot dot-fb"></span> Facebook Messenger</div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="funciones">
+    <div class="container">
+      <div class="section-label">Funciones</div>
+      <h2 class="section-title">Todo lo que necesita tu negocio</h2>
+      <p class="section-sub">Una plataforma completa para automatizar la atención al cliente y la gestión de turnos.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Reserva de turnos automática</h3>
+          <p>El bot gestiona toda la agenda: día, hora, servicio y confirmación. Sincronizado con Google Calendar en tiempo real.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Respuestas automáticas 24/7</h3>
+          <p>Respondé preguntas frecuentes, precios y horarios de forma instantánea, incluso fuera del horario de atención.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Recordatorios automáticos</h3>
+          <p>El sistema envía recordatorios 24hs y 2hs antes del turno para reducir ausencias y cancelaciones de último momento.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👤</div>
+          <h3>Traspaso a atención humana</h3>
+          <p>Cuando el cliente necesita hablar con una persona, el bot avisa al negocio y pausa la automatización.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Panel de administración</h3>
+          <p>Gestioná turnos, servicios, FAQ y conexiones desde un panel web responsivo. Accedé desde el celular o la PC.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Multi-plataforma</h3>
+          <p>Un solo sistema que atiende simultáneamente por WhatsApp, Instagram y Messenger sin configuración extra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="cases-bg" id="casos">
+    <div class="container">
+      <div class="section-label">Casos de uso</div>
+      <h2 class="section-title">Ideal para negocios de servicios</h2>
+      <p class="section-sub">Cualquier negocio que maneje turnos o consultas puede beneficiarse.</p>
+      <div class="cases-grid">
+        <div class="case-card"><div class="emoji">✂️</div><h4>Peluquerías y barberías</h4></div>
+        <div class="case-card"><div class="emoji">🏥</div><h4>Consultorios médicos</h4></div>
+        <div class="case-card"><div class="emoji">💪</div><h4>Gimnasios y estudios</h4></div>
+        <div class="case-card"><div class="emoji">💅</div><h4>Centros de estética</h4></div>
+        <div class="case-card"><div class="emoji">🦷</div><h4>Odontología</h4></div>
+        <div class="case-card"><div class="emoji">🐾</div><h4>Veterinarias</h4></div>
+        <div class="case-card"><div class="emoji">🧘</div><h4>Psicología</h4></div>
+        <div class="case-card"><div class="emoji">🏋️</div><h4>Entrenadores personales</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-label">Cómo funciona</div>
+      <h2 class="section-title">En 3 pasos, tu negocio automatizado</h2>
+      <p class="section-sub" style="margin-bottom: 3rem;">Sin necesidad de conocimientos técnicos.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Configurá tu cuenta</h3>
+          <p>Registrate, conectá tu cuenta de WhatsApp o Instagram y cargá tus servicios, precios y horarios disponibles.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Personalizá el bot</h3>
+          <p>Cargá las preguntas frecuentes de tu negocio y conectá Google Calendar para sincronizar tu agenda automáticamente.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Empezá a recibir turnos</h3>
+          <p>Tu chatbot empieza a atender clientes de inmediato. Recibís notificaciones por email con cada reserva confirmada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-bg" id="contacto">
+    <div class="container">
+      <div class="section-label" style="color: rgba(255,255,255,0.7);">Contacto</div>
+      <h2 class="section-title" style="color: #fff; margin-bottom: 2rem;">¿Querés automatizar tu negocio?</h2>
+      <div class="contact-card">
+        <h3>Hablemos</h3>
+        <p>Contanos sobre tu negocio y te mostramos cómo el chatbot puede ayudarte a ahorrar tiempo y atender más clientes.</p>
+        <div class="contact-info">
+          <div class="contact-row">
+            <span>📧</span>
+            <a href="mailto:rafaviau@gmail.com">rafaviau@gmail.com</a>
+          </div>
+          <div class="contact-row">
+            <span>🌐</span>
+            <span>Argentina — atención en todo el país</span>
+          </div>
+          <div class="contact-row">
+            <span>⏰</span>
+            <span>Respondemos en menos de 24hs hábiles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2025 ChatBot SaaS — Todos los derechos reservados
+      &nbsp;·&nbsp;
+      <a href="/privacidad.html">Política de privacidad</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:rafaviau@gmail.com">Contacto</a>
+    </p>
+  </footer>
+
+</body>
+</html>
